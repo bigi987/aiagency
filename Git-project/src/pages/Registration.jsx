@@ -1,0 +1,273 @@
+import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { GoogleLogin } from '@react-oauth/google';
+import { jwtDecode } from 'jwt-decode';
+
+export default function Registration() {
+  
+  const handleGoogleSuccess = (credentialResponse) => {
+  
+    const userData = jwtDecode(credentialResponse.credential);
+    console.log('Вошёл пользователь:', userData);
+  
+    localStorage.setItem('user', JSON.stringify(userData));
+  
+    navigate('/');
+  };
+const navigate = useNavigate();
+
+    const [formData, setFormData] = useState({
+      email:'',
+      username:'',
+      createPassword:'',
+      confirmPassword:''
+      
+    }
+    )
+
+    const [errors, setErrors] = useState({})
+    const [serverError, setServerError] = useState('')
+    const [isSubmitting, setIsSubmitting] = useState(false)
+    const [createPassword, setCreatePassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
+    const [visiblepassword, setVisiblePassword] = useState(false);
+
+    const handleChange = (e) => {
+      const { name, value } = e.target
+
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value
+      }))
+    
+
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]:''}))
+    }
+
+    if(serverError){
+      setServerError('')
+    }
+
+  }
+
+  const validate = () => {
+    const newErrors = {};
+    const trimmedUsername = formData.username.trim();
+    const trimmedEmail = formData.email.trim();
+
+    if (!trimmedUsername) {
+      newErrors.username = 'Enter a username';
+    } else if (trimmedUsername.length < 3) {
+      newErrors.username = 'The username must be at least 3 characters';
+    }
+
+    if (!trimmedEmail) {
+      newErrors.email = 'Enter your email';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      newErrors.email = 'Enter a valid email address';
+    }
+
+    if (!formData.password) {
+      newErrors.password = 'Enter a password';
+    } else if (formData.password.length < 6) {
+      newErrors.password = 'The password must be at least 6 characters';
+    }
+
+    return newErrors;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setServerError('');
+
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('https://example.com/api/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          username: formData.username.trim(),
+          email: formData.email.trim(),
+          password: formData.createPassword,
+          confirmPassword: formData.confirmPassword,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setServerError(data.message || 'Registration failed on the server');
+        return;
+      }
+
+      navigate('/login', {
+        state: { email: formData.email.trim() },
+      });
+    } catch (err) {
+      setServerError('Could not connect to the server. Check your connection.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <section className="mx-auto flex min-h-[calc(100vh-14rem)] w-full max-w-7xl items-center justify-center px-6 py-12 sm:px-10 lg:px-16 animate-fade-in-up animate-on-load">
+      <div className="w-full max-w-md rounded-[2.5rem] border border-white/80 bg-white/70 p-8 shadow-2xl shadow-primary/10 backdrop-blur-xl sm:p-10 dark:border-white/10 dark:bg-slate-900/60">
+        <header className="text-center">
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+            Registration
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Create an account to get started.
+          </p>
+        </header>
+
+        <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
+          <div>
+            <label
+              htmlFor="username"
+              className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+            >
+              Username
+            </label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Enter your username"
+              value={formData.username}
+              onChange={handleChange}
+              className="block h-11 w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-white/10 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500"
+            />
+            {errors.username && (
+              <p className="mt-1.5 text-xs font-medium text-red-500 dark:text-red-400">
+                {errors.username}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="email"
+              className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+            >
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleChange}
+              className="block h-11 w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-white/10 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500"
+            />
+            {errors.email && (
+              <p className="mt-1.5 text-xs font-medium text-red-500 dark:text-red-400">
+                {errors.email}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="password"
+              className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+            >
+               Create Password
+            </label>
+            <input
+              type="password"
+              id="createPassword"
+              name="createPassword"
+              placeholder="Password must be at least 6 characters and 1 special character"
+              value={formData.createPassword}
+              onChange={handleChange}
+              className="block h-11 w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-white/10 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500"
+            />
+            {errors.createPassword && (
+              <p className="mt-1.5 text-xs font-medium text-red-500 dark:text-red-400">
+                {errors.createPassword}
+              </p>
+            )}
+          </div>
+
+          {serverError && (
+            <p className="rounded-xl border border-red-200 bg-red-50/80 px-3.5 py-2.5 text-xs font-medium text-red-600 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400">
+              {serverError}
+            </p>
+          )}
+          <div>
+            <label
+              htmlFor="confirmPassword"
+              className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+            >
+              Confirm Password
+            </label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Confirm your password"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              className="block h-11 w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-white/10 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500"
+            />
+            {errors.confirmPassword && (
+              <p className="mt-1.5 text-xs font-medium text-red-500 dark:text-red-400">
+                {errors.confirmPassword}
+              </p>
+            )}
+          </div>
+
+          {serverError && (
+            <p className="rounded-xl border border-red-200 bg-red-50/80 px-3.5 py-2.5 text-xs font-medium text-red-600 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400">
+              {serverError}
+            </p>
+          )}
+          
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-8 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl hover:shadow-primary/40 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+          >
+            {isSubmitting ? 'Registering...' : 'Register'}
+          </button>
+          
+          <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'center' }}>
+           <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={() => console.log('Ошибка входа через Google')}
+            />
+          </div>
+        </form>
+
+        <div className="mt-6 flex flex-col items-center gap-2.5 text-sm">
+          <Link
+            to="/login"
+            className="font-semibold text-primary transition-colors hover:text-primary-hover dark:text-primary-light"
+          >
+            Already have an account? Login
+          </Link>
+          <Link
+            to="/"
+            className="font-medium text-slate-500 transition-colors hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
+          >
+            ← Back to home
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

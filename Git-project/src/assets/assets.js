@@ -29,7 +29,8 @@ import services1 from './services1.png'
 import services2 from './services2.png'
 import services3 from './services3.png'
 import brom from './brom.avif'
-
+import register_dark from './register-dark.svg'
+import register_light from './register-light.svg'
 export const company_logos = [
   microsoft_logo,
   rakuten_logo,
@@ -39,6 +40,8 @@ export const company_logos = [
 ]
 
 const assets = {
+  register_dark,
+  register_light,
   services1,
   services2,
   services3,

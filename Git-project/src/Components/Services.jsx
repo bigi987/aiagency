@@ -4,7 +4,7 @@ import assets from '../assets/assets'
 const ServicesData = [
 
   {
-    title: "Mobile app marketin",
+    title: "Mobile app marketing",
     description: "We create mobile app marketing strategies that drive downloads, engagement, and revenue for your app.",
     image: assets.services1, 
   },
