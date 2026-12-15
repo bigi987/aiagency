@@ -2,9 +2,12 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { GoogleLogin } from '@react-oauth/google';
 import { jwtDecode } from 'jwt-decode';
+import assets from '../assets/assets'
 
 export default function Registration() {
-  
+
+  const [theme, setTheme] = React.useState(localStorage.getItem('theme') ? localStorage.getItem('theme') : 'light')
+
   const handleGoogleSuccess = (credentialResponse) => {
   
     const userData = jwtDecode(credentialResponse.credential);
@@ -14,6 +17,7 @@ export default function Registration() {
   
     navigate('/');
   };
+  
 const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
@@ -30,7 +34,25 @@ const navigate = useNavigate();
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [createPassword, setCreatePassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
-    const [visiblepassword, setVisiblePassword] = useState(false);
+    const [showCreatePassword, setShowCreatePassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+
+
+    const isReached = createPassword.length >= 6; 
+    const PasswordMatch = createPassword === confirmPassword;
+
+    const handleSublmit = (e) => {
+      (e).preventDefault();
+
+      if(!PasswordMatch){
+        setErrors((prev) => ({ ...prev, confermPassword: 'Passwords do not match or is unvalid' }))
+      }
+
+      setErrors('');
+      console.log('Form submitted:', formData);
+
+    }
 
     const handleChange = (e) => {
       const { name, value } = e.target
@@ -68,10 +90,16 @@ const navigate = useNavigate();
       newErrors.email = 'Enter a valid email address';
     }
 
-    if (!formData.password) {
-      newErrors.password = 'Enter a password';
-    } else if (formData.password.length < 6) {
-      newErrors.password = 'The password must be at least 6 characters';
+    if (!formData.createPassword) {
+      newErrors.createPassword = 'Enter a password';
+    } else if (formData.createPassword.length < 6) {
+      newErrors.createPassword = 'The password must be at least 6 characters';
+    }
+
+    if(!formData.confirmPassword) {
+      newErrors.confirmPassword = 'Confirm your password';
+    } else if (formData.confirmPassword !== formData.createPassword) {
+      newErrors.confirmPassword = 'Passwords do not match';
     }
 
     return newErrors;
@@ -186,15 +214,34 @@ const navigate = useNavigate();
             >
                Create Password
             </label>
-            <input
-              type="password"
-              id="createPassword"
-              name="createPassword"
-              placeholder="Password must be at least 6 characters and 1 special character"
-              value={formData.createPassword}
-              onChange={handleChange}
-              className="block h-11 w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-white/10 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500"
-            />
+            <div className="relative">
+              <input
+                type={showCreatePassword ? 'text' : 'password'}
+                id="createPassword"
+                name="createPassword"
+                placeholder="Password must be at least 6 characters"
+                value={formData.createPassword}
+                onChange={handleChange}
+                className="block h-11 w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 pr-11 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-white/10 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500"
+              />
+              <button
+                type="button"
+                onClick={() => setShowCreatePassword((prev) => !prev)}
+                aria-label={showCreatePassword ? 'Hide password' : 'Show password'}
+                className="absolute top-1/2 right-2 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full p-1.5 transition-all duration-150 hover:bg-slate-200/60 hover:opacity-80 active:scale-90 active:bg-slate-300/60 dark:hover:bg-white/10 dark:active:bg-white/20"
+              >
+                <img
+                  src={assets.search_light}
+                  alt="Take a look"
+                  className="h-5 w-5 object-contain dark:hidden"
+                />
+                <img
+                  src={assets.search_dark}
+                  alt="Take a look"
+                  className="hidden h-5 w-5 object-contain dark:block"
+                />
+              </button>
+            </div>
             {errors.createPassword && (
               <p className="mt-1.5 text-xs font-medium text-red-500 dark:text-red-400">
                 {errors.createPassword}
@@ -214,15 +261,34 @@ const navigate = useNavigate();
             >
               Confirm Password
             </label>
-            <input
-              type="password"
-              id="confirmPassword"
-              name="confirmPassword"
-              placeholder="Confirm your password"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              className="block h-11 w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-white/10 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500"
-            />
+            <div className="relative">
+              <input
+                type={showConfirmPassword ? 'text' : 'password'}
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Confirm your password"
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                className="block h-11 w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 pr-11 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-white/10 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500"
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword((prev) => !prev)}
+                aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                className="absolute top-1/2 right-2 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full p-1.5 transition-all duration-150 hover:bg-slate-200/60 hover:opacity-80 active:scale-90 active:bg-slate-300/60 dark:hover:bg-white/10 dark:active:bg-white/20"
+              >
+                <img
+                  src={assets.search_light}
+                  alt="Take a look"
+                  className="h-5 w-5 object-contain dark:hidden"
+                />
+                <img
+                  src={assets.search_dark}
+                  alt="Take a look"
+                  className="hidden h-5 w-5 object-contain dark:block"
+                />
+              </button>
+            </div>
             {errors.confirmPassword && (
               <p className="mt-1.5 text-xs font-medium text-red-500 dark:text-red-400">
                 {errors.confirmPassword}

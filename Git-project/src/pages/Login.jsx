@@ -1,10 +1,21 @@
 import React from 'react'
 import {useState} from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import assets from '../assets/assets'
 
 
 export default function Login() {
+  const [theme, setTheme] = React.useState(localStorage.getItem('theme') ? localStorage.getItem('theme') : 'light')
 
+  const handleGoogleSuccess = (credentialResponse) => {
+  
+    const userData = jwtDecode(credentialResponse.credential);
+    console.log('Вошёл пользователь:', userData);
+  
+    localStorage.setItem('user', JSON.stringify(userData));
+  
+    navigate('/');
+  };
     const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
@@ -16,6 +27,7 @@ export default function Login() {
     const [errors, setErrors] = useState({})
     const [serverError, setServerError] = useState('')
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const [showPassword, setShowPassword] = useState(false)
 
     const handleChange = (e) => {
       const { name, value } = e.target
@@ -138,15 +150,34 @@ export default function Login() {
             >
               Password
             </label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              placeholder="Enter your password"
-              value={formData.password}
-              onChange={handleChange}
-              className="block h-11 w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-white/10 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                value={formData.password}
+                onChange={handleChange}
+                className="block h-11 w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 pr-11 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-white/10 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute top-1/2 right-2 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full p-1.5 transition-all duration-150 hover:bg-slate-200/60 hover:opacity-80 active:scale-90 active:bg-slate-300/60 dark:hover:bg-white/10 dark:active:bg-white/20"
+              >
+                <img
+                  src={assets.search_light}
+                  alt="Take a look"
+                  className="h-5 w-5 object-contain dark:hidden"
+                />
+                <img
+                  src={assets.search_dark}
+                  alt="Take a look"
+                  className="hidden h-5 w-5 object-contain dark:block"
+                />
+              </button>
+            </div>
             {errors.password && (
               <p className="mt-1.5 text-xs font-medium text-red-500 dark:text-red-400">
                 {errors.password}

@@ -16,18 +16,6 @@ import Login from './pages/Login'
 const App = () => {
   const [theme, setTheme] = React.useState(localStorage.getItem('theme') ? localStorage.getItem('theme') : 'light')
 
-  React.useEffect(() => {
-    if (theme === 'dark') {
-      document.body.style.backgroundColor = '#020617' 
-    } else {
-      document.body.style.backgroundColor = 'white'
-    }
-  }, [theme])
-
-
-
-  
-
   return (
     <BrowserRouter>
       <div className={theme === 'dark' ? 'dark min-h-screen pt-4 smooth-hero-gradient' : 'min-h-screen pt-4 smooth-hero-gradient'}>

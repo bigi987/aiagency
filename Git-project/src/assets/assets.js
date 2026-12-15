@@ -31,6 +31,9 @@ import services3 from './services3.png'
 import brom from './brom.avif'
 import register_dark from './register-dark.svg'
 import register_light from './register-light.svg'
+import search_dark from './search-dark.svg'
+import search_light from './search-light.svg'
+
 export const company_logos = [
   microsoft_logo,
   rakuten_logo,
@@ -68,6 +71,8 @@ const assets = {
   sun_icon,
   moon_icon,
   brom,
+  search_dark,
+  search_light,
 }
 
 export default assets

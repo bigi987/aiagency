@@ -43,7 +43,7 @@ const Navbar = ({ theme, setTheme }) => {
             <img src={theme === 'dark' ? assets.register_dark : assets.register_light} alt="User" />
           </Link>
         </div>
-      </nav>
+      </nav>  
 
       {/* Mobile Menu Backdrop */}
       <div className={`fixed inset-0 z-[60] bg-black/30 transition-opacity duration-300 sm:hidden ${sidebarOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`} onClick={() => setSidebarOpen(false)}></div>
