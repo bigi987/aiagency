@@ -41,15 +41,18 @@ const teamMembers = [
   }
 ]
 
+import { useTranslation } from 'react-i18next'
+
 export default function Theteam() {
+  const { t } = useTranslation()
   return (
     <section id="team" className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 animate-fade-in-up animate-on-load">
       <div className="mb-12 text-center sm:mb-16">
         <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
-          Meet the Team
+          {t('team.title')}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-          A passionate team of digital experts dedicated to your brand’s success and technological innovation.
+          {t('team.subtitle')}
         </p>
       </div>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">

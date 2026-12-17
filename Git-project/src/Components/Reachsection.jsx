@@ -1,19 +1,23 @@
-const Reachsinfo = [
-  { label: 'Your name', type: 'text', placeholder: 'Enter your name', icon: 'user' },
-  { label: 'Email id', type: 'email', placeholder: 'Enter your email', icon: 'email' },
-  { label: 'Message', type: 'textarea', placeholder: 'Enter your message' }
-]
+import { useTranslation } from 'react-i18next'
 
 function Reachsection() {
+  const { t } = useTranslation()
+
+  const Reachsinfo = [
+    { label: t('contact.nameLabel'), type: 'text', placeholder: t('contact.namePlaceholder'), icon: 'user' },
+    { label: t('contact.emailLabel'), type: 'email', placeholder: t('contact.emailPlaceholder'), icon: 'email' },
+    { label: t('contact.messageLabel'), type: 'textarea', placeholder: t('contact.messagePlaceholder') }
+  ]
+
   return (
     <section id="contact" className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 animate-fade-in-up animate-on-load" aria-labelledby="contact-title">
       <div className="mx-auto w-full max-w-3xl rounded-[2.5rem] border border-white/80 bg-white/70 p-8 shadow-2xl shadow-primary/10 backdrop-blur-xl sm:p-12 lg:p-14 dark:border-white/10 dark:bg-slate-900/60">
         <header className="mx-auto max-w-md text-center">
           <h2 id="contact-title" className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-            Reach out to Us
+            {t('contact.title')}
           </h2>
           <p className="mx-auto mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-            Ready to grow your brand? Let’s connect and build something exceptional together.
+            {t('contact.subtitle')}
           </p>
         </header>
 
@@ -76,7 +80,7 @@ function Reachsection() {
               type="submit"
               className="group inline-flex w-full sm:w-auto h-11 items-center justify-center gap-2 rounded-full bg-primary px-8 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl hover:shadow-primary/40 active:translate-y-0"
             >
-              Submit Message
+              {t('contact.submit')}
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-4 transition-transform duration-300 group-hover:translate-x-1">
                 <path d="M3.5 10h12m0 0-4.5-4.5M15.5 10 11 14.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

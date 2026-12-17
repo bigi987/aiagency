@@ -2,9 +2,16 @@ import React from 'react'
 import {useState} from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import assets from '../assets/assets'
-
+import { useTranslation } from 'react-i18next';
 
 export default function Login() {
+
+  const [t, i18n] = useTranslation();
+
+  const ChangeLanguage = (lng) => {
+    i18n.changeLanguage(lng);
+  }
+  
   const [theme, setTheme] = React.useState(localStorage.getItem('theme') ? localStorage.getItem('theme') : 'light')
 
   const handleGoogleSuccess = (credentialResponse) => {
@@ -81,14 +88,13 @@ export default function Login() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://example.com/api/register', {
+      const response = await fetch('http://localhost:3001/api/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           username: formData.username.trim(),
-          email: formData.email.trim(),
           password: formData.password,
         }),
       });
@@ -96,10 +102,12 @@ export default function Login() {
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        setServerError(data.message || 'Registration failed on the server');
+        setServerError(data.message || 'Login failed on the server');
         return;
       }
 
+      localStorage.setItem('user', JSON.stringify(data.user));
+      navigate('/');
     } catch (err) {
       setServerError('Could not connect to the server. Check your connection.');
     } finally {
@@ -112,10 +120,10 @@ export default function Login() {
       <div className="w-full max-w-md rounded-[2.5rem] border border-white/80 bg-white/70 p-8 shadow-2xl shadow-primary/10 backdrop-blur-xl sm:p-10 dark:border-white/10 dark:bg-slate-900/60">
         <header className="text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-            Login
+            {t('nav.login')}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Welcome back! Sign in to your account.
+            {t('auth.loginSubtitle')}
           </p>
         </header>
 
@@ -125,13 +133,13 @@ export default function Login() {
               htmlFor="username"
               className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
             >
-              Username
+              {t('auth.username')}
             </label>
             <input
               type="text"
               id="username"
               name="username"
-              placeholder="Enter your username"
+              placeholder={t('auth.usernamePlaceholder')}
               value={formData.username}
               onChange={handleChange}
               className="block h-11 w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-white/10 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500"
@@ -148,14 +156,14 @@ export default function Login() {
               htmlFor="password"
               className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
             >
-              Password
+              {t('auth.password')}
             </label>
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
                 id="password"
                 name="password"
-                placeholder="Enter your password"
+                placeholder={t('auth.passwordPlaceholder')}
                 value={formData.password}
                 onChange={handleChange}
                 className="block h-11 w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 pr-11 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-white/10 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500"
@@ -196,7 +204,7 @@ export default function Login() {
             disabled={isSubmitting}
             className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-8 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl hover:shadow-primary/40 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
           >
-            {isSubmitting ? 'Logging in...' : 'Login'}
+            {isSubmitting ? 'Logging in...' : t('nav.login')}
           </button>
         </form>
 
@@ -205,13 +213,13 @@ export default function Login() {
             to="/register"
             className="font-semibold text-primary transition-colors hover:text-primary-hover dark:text-primary-light"
           >
-            Don't have an account? Register
+            {t('auth.noAccount')}
           </Link>
           <Link
             to="/"
             className="font-medium text-slate-500 transition-colors hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
           >
-            ← Back to home
+            {t('auth.backToHome')}
           </Link>
         </div>
       </div>

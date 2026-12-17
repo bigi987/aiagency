@@ -1,27 +1,29 @@
 import React from 'react'
 import assets from '../assets/assets'
+import { useTranslation } from 'react-i18next'
 
 const Aboutsection = () => {
+    const { t } = useTranslation()
 
     const servicesData = [
   {
-    title: "Advertising",
-    description: "We turn bold ideas into powerful digital solutions that connect, engage.",
+    title: t('about.items.advertisingTitle'),
+    description: t('about.items.advertisingDesc'),
     icon: assets.a_icon1, 
   },
   {
-    title: "Strategy",
-    description: "We build solid foundations to help your brand grow and scale effectively.",
+    title: t('about.items.strategyTitle'),
+    description: t('about.items.strategyDesc'),
     icon: assets.a_icon2,
   },
   {
-    title: "Development",
-    description: "We create fast, modern, and reliable applications tailored to your needs.",
+    title: t('about.items.devTitle'),
+    description: t('about.items.devDesc'),
     icon: assets.a_icon3,
   },
   {
-    title: "Design",
-    description: "We craft intuitive UI/UX interfaces that users fall in love with.",
+    title: t('about.items.designTitle'),
+    description: t('about.items.designDesc'),
     icon: assets.a_icon4,
   },
 ];
@@ -29,10 +31,10 @@ const Aboutsection = () => {
     <section id="about" className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 animate-fade-in-up animate-on-load">
       <div className="mb-12 text-center sm:mb-16">
         <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
-          How can We Help?
+          {t('about.title')}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-          From strategy to execution, we provide comprehensive solutions to drive your business forward.
+          {t('about.subtitle')}
         </p>
       </div>
 
@@ -62,7 +64,7 @@ const Aboutsection = () => {
             </div>
 
             <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-primary transition-all duration-300 group-hover:text-primary-hover dark:text-indigo-400">
-              <span>Learn more</span>
+              <span>{t('about.learnMore')}</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
             </div>
           </div>

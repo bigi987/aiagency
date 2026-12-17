@@ -2,9 +2,15 @@ import React, { useState } from 'react'
 import assets from '../assets/assets'
 import SwitchthemeBtn from './SwitchthemeBtn'
 import {Link} from 'react-router-dom'
-
+import { useTranslation } from 'react-i18next';
 
 const Navbar = ({ theme, setTheme }) => {
+
+  const {t, i18n} = useTranslation();
+
+  const ChangeLanguage = (lng) => {
+    i18n.changeLanguage(lng);
+  };
 
   const [sidebarOpen, setSidebarOpen] = useState(false) 
 
@@ -25,19 +31,25 @@ const Navbar = ({ theme, setTheme }) => {
         </Link>
 
         <div className="hidden sm:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
-          <a href="#home" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">Home</a>
-          <a href="#about" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">About</a>
-          <a href="#services" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">Services</a>
-          <a href="#team" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">Team</a>
-          <a href="#contact" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">Contact</a>
-          <a href="#comments" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">Reviews</a>
+          <a href="#home" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">{t('nav.home')}</a>
+          <a href="#about" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">{t('nav.about')}</a>
+          <a href="#services" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">{t('nav.services')}</a>
+          <a href="#team" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">{t('nav.team')}</a>
+          <a href="#contact" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">{t('nav.contact')}</a>
+          <a href="#comments" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">{t('nav.reviews')}</a>
         </div>
 
         <div className='flex items-center gap-2 sm:gap-4'>
+          <div className="flex items-center gap-0.5 rounded-full border border-slate-200/80 bg-slate-100/80 p-0.5 dark:border-white/10 dark:bg-slate-800/60">
+            <button type="button" onClick = {() => ChangeLanguage('en')} className="cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold text-slate-600 transition-all duration-200 hover:bg-primary hover:text-white dark:text-slate-300 dark:hover:text-white">EN</button>
+            <button type="button" onClick = {() => ChangeLanguage('ru')} className="cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold text-slate-600 transition-all duration-200 hover:bg-primary hover:text-white dark:text-slate-300 dark:hover:text-white">RU</button>
+            <button type="button" onClick = {() => ChangeLanguage('ro')} className="cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold text-slate-600 transition-all duration-200 hover:bg-primary hover:text-white dark:text-slate-300 dark:hover:text-white">RO</button>
+          </div>
+
              <img src={theme === 'dark' ? assets.menu_icon_dark : assets.menu_icon} alt="Menu" onClick={() => setSidebarOpen(true)} className='w-8 cursor-pointer p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors sm:hidden'/>
              <SwitchthemeBtn theme={theme} setTheme={setTheme}/>
           <a href="#contact" className="group hidden items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/40 active:translate-y-0 sm:flex">
-            Contact Us <img className="w-4 transition-transform duration-300 group-hover:translate-x-1" src={assets.arrow_icon} alt="" />
+            {t('nav.contactUs')} <img className="w-4 transition-transform duration-300 group-hover:translate-x-1" src={assets.arrow_icon} alt="" />
           </a>
           <Link to="/login" href="#register" className='w-9 cursor-pointer p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors'>
             <img src={theme === 'dark' ? assets.register_dark : assets.register_light} alt="User" />
@@ -51,12 +63,12 @@ const Navbar = ({ theme, setTheme }) => {
       {/* Mobile Menu Sidebar */}
       <div className={`fixed top-0 right-0 bottom-0 z-[70] w-64 bg-primary text-white shadow-2xl transition-transform duration-300 sm:hidden flex flex-col pt-20 px-10 gap-6 text-lg font-medium ${sidebarOpen ? 'translate-x-0' : 'translate-x-full'}`}>
         <img src={assets.close_icon} alt='Close-icon' className='absolute right-6 top-6 w-5 cursor-pointer invert brightness-0' onClick={() => setSidebarOpen(false)} />
-        <a href="#home" onClick={() => setSidebarOpen(false)} className="hover:text-white/80 transition-colors">Home</a>
-        <a href="#about" onClick={() => setSidebarOpen(false)} className="hover:text-white/80 transition-colors">About</a>
-        <a href="#services" onClick={() => setSidebarOpen(false)} className="hover:text-white/80 transition-colors">Services</a>
-        <a href="#team" onClick={() => setSidebarOpen(false)} className="hover:text-white/80 transition-colors">Team</a>
-        <a href="#contact" onClick={() => setSidebarOpen(false)} className="hover:text-white/80 transition-colors">Contact us</a>
-        <a href="#comments" onClick={() => setSidebarOpen(false)} className="hover:text-white/80 transition-colors">Reviews</a>
+        <a href="#home" onClick={() => setSidebarOpen(false)} className="hover:text-white/80 transition-colors">{t('nav.home')}</a>
+        <a href="#about" onClick={() => setSidebarOpen(false)} className="hover:text-white/80 transition-colors">{t('nav.about')}</a>
+        <a href="#services" onClick={() => setSidebarOpen(false)} className="hover:text-white/80 transition-colors">{t('nav.services')}</a>
+        <a href="#team" onClick={() => setSidebarOpen(false)} className="hover:text-white/80 transition-colors">{t('nav.team')}</a>
+        <a href="#contact" onClick={() => setSidebarOpen(false)} className="hover:text-white/80 transition-colors">{t('nav.contact')}</a>
+        <a href="#comments" onClick={() => setSidebarOpen(false)} className="hover:text-white/80 transition-colors">{t('nav.reviews')}</a>
       </div>
     </>
   )

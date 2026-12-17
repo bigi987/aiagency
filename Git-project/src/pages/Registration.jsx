@@ -3,8 +3,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import { GoogleLogin } from '@react-oauth/google';
 import { jwtDecode } from 'jwt-decode';
 import assets from '../assets/assets'
+import { useTranslation } from 'react-i18next';
+
 
 export default function Registration() {
+  const [t] = useTranslation();
 
   const [theme, setTheme] = React.useState(localStorage.getItem('theme') ? localStorage.getItem('theme') : 'light')
 
@@ -118,7 +121,7 @@ const navigate = useNavigate();
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://example.com/api/register', {
+      const response = await fetch('http://localhost:3001/api/register', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -153,10 +156,10 @@ const navigate = useNavigate();
       <div className="w-full max-w-md rounded-[2.5rem] border border-white/80 bg-white/70 p-8 shadow-2xl shadow-primary/10 backdrop-blur-xl sm:p-10 dark:border-white/10 dark:bg-slate-900/60">
         <header className="text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-            Registration
+            {t('auth.registerTitle')}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Create an account to get started.
+            {t('auth.registerSubtitle')}
           </p>
         </header>
 
@@ -166,7 +169,7 @@ const navigate = useNavigate();
               htmlFor="username"
               className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
             >
-              Username
+              {t('auth.username')}
             </label>
             <input
               type="text"
@@ -189,7 +192,7 @@ const navigate = useNavigate();
               htmlFor="email"
               className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
             >
-              Email
+              {t('auth.email')}
             </label>
             <input
               type="email"
@@ -212,7 +215,7 @@ const navigate = useNavigate();
               htmlFor="password"
               className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
             >
-               Create Password
+               {t('auth.password')}
             </label>
             <div className="relative">
               <input
@@ -259,7 +262,7 @@ const navigate = useNavigate();
               htmlFor="confirmPassword"
               className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
             >
-              Confirm Password
+              {t('auth.confirmPassword')}
             </label>
             <div className="relative">
               <input
@@ -308,7 +311,7 @@ const navigate = useNavigate();
             disabled={isSubmitting}
             className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-8 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl hover:shadow-primary/40 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
           >
-            {isSubmitting ? 'Registering...' : 'Register'}
+            {isSubmitting ? 'Registering...' : t('auth.submit')}
           </button>
           
           <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'center' }}>

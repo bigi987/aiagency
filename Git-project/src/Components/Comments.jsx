@@ -1,6 +1,7 @@
 import React from 'react'
 import assets from '../assets/assets'
 import SliderModule from 'react-slick'
+import { useTranslation } from 'react-i18next'
 
 const Slider = SliderModule.default ?? SliderModule
 
@@ -53,6 +54,7 @@ export const reviewsData = [
 ]
 
 const Comments = () => {
+    const { t } = useTranslation()
     const sliderRef = React.useRef(null)
 
     const settings = {
@@ -86,10 +88,10 @@ const Comments = () => {
       <div className="mx-auto w-full">
         <header className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
           <h2 id="comments-title" className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
-            What Our Clients Say
+            {t('comments.title')}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-            Honest feedback from people and companies we have partnered with.
+            {t('comments.subtitle')}
           </p>
         </header>
 
@@ -102,11 +104,11 @@ const Comments = () => {
                     <img src={item.photo} alt={item.name} className="size-14 shrink-0 rounded-full object-cover ring-2 ring-primary/20" />
                     <div>
                       <h3 className="text-base font-bold text-slate-900 dark:text-white">{item.name}</h3>
-                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{item.role} • <span className="text-primary dark:text-indigo-400">{item.company}</span></p>
+                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{t(`comments.reviews.${item.id}.role`)} • <span className="text-primary dark:text-indigo-400">{item.company}</span></p>
                     </div>
                   </div>
                   <div className="mt-6">
-                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.text}</p>
+                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{t(`comments.reviews.${item.id}.text`)}</p>
                     <p className="mt-4 text-sm tracking-wider text-amber-400" aria-label={item.rating.length + ' star rating'}>{item.rating}</p>
                   </div>
                 </div>

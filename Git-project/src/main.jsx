@@ -5,6 +5,7 @@ import App from './App.jsx'
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { GoogleOAuthProvider } from '@react-oauth/google';
+import './Translate.js';
 
 const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 

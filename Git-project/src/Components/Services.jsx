@@ -1,34 +1,36 @@
 import React from 'react'
 import assets from '../assets/assets'
-
-const ServicesData = [
-
-  {
-    title: "Mobile app marketing",
-    description: "We create mobile app marketing strategies that drive downloads, engagement, and revenue for your app.",
-    image: assets.services1, 
-  },
-  {
-    title: "Dashboard management",
-    description: "We create dashboard management solutions that help you track and analyze your app's performance.",
-    image: assets.services2, 
-  },
-  {
-    title: "Fitness app promotion",
-    description: "We create fitness app promotion strategies that drive downloads, engagement, and revenue for your app.",
-    image: assets.services3, 
-  }
-]
+import { useTranslation } from 'react-i18next'
 
 const Services = () => {
+  const { t } = useTranslation()
+
+  const ServicesData = [
+    {
+      title: t('services.items.mobileTitle'),
+      description: t('services.items.mobileDesc'),
+      image: assets.services1, 
+    },
+    {
+      title: t('services.items.dashboardTitle'),
+      description: t('services.items.dashboardDesc'),
+      image: assets.services2, 
+    },
+    {
+      title: t('services.items.fitnessTitle'),
+      description: t('services.items.fitnessDesc'),
+      image: assets.services3, 
+    }
+  ]
+
   return (
     <section id="services" className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 animate-fade-in-up animate-on-load">
       <div className="mb-12 text-center sm:mb-16">
         <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
-          Our Latest Work
+          {t('services.title')}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-          Browse our portfolio of innovative digital projects that showcase creativity, performance, and results.
+          {t('services.subtitle')}
         </p>
       </div>
 
