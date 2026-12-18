@@ -4,20 +4,20 @@ import { GoogleLogin } from '@react-oauth/google';
 import { jwtDecode } from 'jwt-decode';
 import assets from '../assets/assets'
 import { useTranslation } from 'react-i18next';
-
+import { useAuth } from '../context/AuthorProvider.jsx';
 
 export default function Registration() {
   const [t] = useTranslation();
 
+  const { Login } = useAuth();
+
   const [theme, setTheme] = React.useState(localStorage.getItem('theme') ? localStorage.getItem('theme') : 'light')
 
   const handleGoogleSuccess = (credentialResponse) => {
-  
     const userData = jwtDecode(credentialResponse.credential);
     console.log('Вошёл пользователь:', userData);
-  
-    localStorage.setItem('user', JSON.stringify(userData));
-  
+
+    Login(userData);
     navigate('/');
   };
   
@@ -141,9 +141,11 @@ const navigate = useNavigate();
         return;
       }
 
-      navigate('/login', {
-        state: { email: formData.email.trim() },
-      });
+      if (data.user) {
+        Login(data.user);
+      }
+
+      navigate('/');
     } catch (err) {
       setServerError('Could not connect to the server. Check your connection.');
     } finally {

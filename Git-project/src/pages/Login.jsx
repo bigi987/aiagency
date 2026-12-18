@@ -3,8 +3,10 @@ import {useState} from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import assets from '../assets/assets'
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '../context/AuthorProvider.jsx';
 
 export default function Login() {
+  const { Login: authLogin } = useAuth();
 
   const [t, i18n] = useTranslation();
 
@@ -106,7 +108,7 @@ export default function Login() {
         return;
       }
 
-      localStorage.setItem('user', JSON.stringify(data.user));
+      authLogin(data.user);
       navigate('/');
     } catch (err) {
       setServerError('Could not connect to the server. Check your connection.');

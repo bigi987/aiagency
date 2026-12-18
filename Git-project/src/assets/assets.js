@@ -33,6 +33,8 @@ import register_dark from './register-dark.svg'
 import register_light from './register-light.svg'
 import search_dark from './search-dark.svg'
 import search_light from './search-light.svg'
+import logout_dark from './logout-dark.svg'
+import logout_light from './logout-light.svg'
 
 export const company_logos = [
   microsoft_logo,
@@ -73,6 +75,8 @@ const assets = {
   brom,
   search_dark,
   search_light,
+  logout_dark,
+  logout_light,
 }
 
 export default assets

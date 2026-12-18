@@ -3,8 +3,13 @@ import assets from '../assets/assets'
 import SwitchthemeBtn from './SwitchthemeBtn'
 import {Link} from 'react-router-dom'
 import { useTranslation } from 'react-i18next';
+import {useAuth} from '../context/AuthorProvider.jsx'
+
 
 const Navbar = ({ theme, setTheme }) => {
+
+  const {user, Logout, Login} = useAuth();
+
 
   const {t, i18n} = useTranslation();
 
@@ -39,22 +44,47 @@ const Navbar = ({ theme, setTheme }) => {
           <a href="#comments" className="rounded-full px-4 py-2 transition-all duration-300 hover:bg-slate-100/80 hover:text-primary dark:hover:bg-slate-800/60 dark:hover:text-white">{t('nav.reviews')}</a>
         </div>
 
-        <div className='flex items-center gap-2 sm:gap-4'>
+        <div className='flex items-center gap-2 sm:gap-3'>
           <div className="flex items-center gap-0.5 rounded-full border border-slate-200/80 bg-slate-100/80 p-0.5 dark:border-white/10 dark:bg-slate-800/60">
             <button type="button" onClick = {() => ChangeLanguage('en')} className="cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold text-slate-600 transition-all duration-200 hover:bg-primary hover:text-white dark:text-slate-300 dark:hover:text-white">EN</button>
             <button type="button" onClick = {() => ChangeLanguage('ru')} className="cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold text-slate-600 transition-all duration-200 hover:bg-primary hover:text-white dark:text-slate-300 dark:hover:text-white">RU</button>
             <button type="button" onClick = {() => ChangeLanguage('ro')} className="cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold text-slate-600 transition-all duration-200 hover:bg-primary hover:text-white dark:text-slate-300 dark:hover:text-white">RO</button>
           </div>
 
-             <img src={theme === 'dark' ? assets.menu_icon_dark : assets.menu_icon} alt="Menu" onClick={() => setSidebarOpen(true)} className='w-8 cursor-pointer p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors sm:hidden'/>
-             <SwitchthemeBtn theme={theme} setTheme={setTheme}/>
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open menu"
+            className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-slate-200/80 bg-white/60 p-1.5 transition-all duration-200 hover:border-primary/50 hover:bg-white dark:border-white/10 dark:bg-slate-800/60 dark:hover:border-primary/50 dark:hover:bg-slate-800 sm:hidden"
+          >
+            <img src={theme === 'dark' ? assets.menu_icon_dark : assets.menu_icon} alt="Menu" className="size-5 object-contain" />
+          </button>
+
+          <SwitchthemeBtn theme={theme} setTheme={setTheme}/>
+
           <a href="#contact" className="group hidden items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/40 active:translate-y-0 sm:flex">
             {t('nav.contactUs')} <img className="w-4 transition-transform duration-300 group-hover:translate-x-1" src={assets.arrow_icon} alt="" />
           </a>
-          <Link to="/login" href="#register" className='w-9 cursor-pointer p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors'>
-            <img src={theme === 'dark' ? assets.register_dark : assets.register_light} alt="User" />
-          </Link>
-        </div>
+
+      {user ? (
+    <button
+    type="button"
+    onClick={Logout}
+    aria-label="Logout"
+    className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-slate-200/80 bg-white/60 p-1.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-red-400/60 hover:bg-red-50 hover:shadow-sm active:translate-y-0 dark:border-white/10 dark:bg-slate-800/60 dark:hover:border-red-400/50 dark:hover:bg-red-500/10"
+    >
+    <img src={theme === 'dark' ? assets.logout_dark : assets.logout_light} alt="Logout" className="size-5 object-contain" />
+    </button>
+      ) : (
+    <Link
+    to="/login"
+    aria-label="Login"
+    className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-slate-200/80 bg-white/60 p-1.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-white hover:shadow-sm active:translate-y-0 dark:border-white/10 dark:bg-slate-800/60 dark:hover:border-primary/50 dark:hover:bg-slate-800"
+    >
+    <img src={theme === 'dark' ? assets.register_dark : assets.register_light} alt="Login" className="size-5 object-contain" />
+    </Link>
+      )}
+      </div>
       </nav>  
 
       {/* Mobile Menu Backdrop */}

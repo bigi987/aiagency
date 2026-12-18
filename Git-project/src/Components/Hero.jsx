@@ -35,21 +35,21 @@ const Hero = () => {
       
       <div className="flex w-full items-center justify-center animate-scale-in animate-on-load delay-200">
         <div className="group flex w-full flex-col items-center rounded-[2.5rem] border border-white/80 bg-white/70 px-8 py-14 shadow-2xl shadow-primary/10 backdrop-blur-xl transition duration-500 hover:-translate-y-2 hover:border-primary/30 hover:shadow-primary/20 dark:border-white/10 dark:bg-slate-900/60 dark:hover:border-primary/40">
-          <img className="w-64 drop-shadow-[0_20px_30px_rgba(80,68,229,0.28)] transition duration-700 group-hover:rotate-3 group-hover:scale-105 dark:brightness-110" src={assets.hero_photo1} alt="Team work" />
+          <img className="w-64 rounded-2xl object-cover drop-shadow-[0_20px_30px_rgba(80,68,229,0.28)] transition duration-700 group-hover:rotate-3 group-hover:scale-105 dark:brightness-110" src={assets.hero_photo1} alt="Team work" />
           <p className="mt-8 text-center text-base font-semibold tracking-wide text-slate-800 dark:text-slate-200">{t('hero.card1')}</p>
         </div>
       </div>
       
       <div className="flex w-full items-center justify-center animate-scale-in animate-on-load delay-400">
         <div className="group flex w-full flex-col items-center rounded-[2.5rem] border border-white/80 bg-white/70 px-8 py-14 shadow-2xl shadow-primary/10 backdrop-blur-xl transition duration-500 hover:-translate-y-2 hover:border-primary/30 hover:shadow-primary/20 dark:border-white/10 dark:bg-slate-900/60 dark:hover:border-primary/40">
-          <img className="w-64 drop-shadow-[0_20px_30px_rgba(80,68,229,0.28)] transition duration-700 group-hover:rotate-3 group-hover:scale-105 dark:brightness-110" src={assets.hero_photo2} alt="Trusted community" />
+          <img className="w-64 rounded-2xl object-cover drop-shadow-[0_20px_30px_rgba(80,68,229,0.28)] transition duration-700 group-hover:rotate-3 group-hover:scale-105 dark:brightness-110" src={assets.hero_photo2} alt="Trusted community" />
           <p className="mt-8 text-center text-base font-semibold tracking-wide text-slate-800 dark:text-slate-200">{t('hero.card2')}</p>
         </div>
       </div>
       
       <div className="flex w-full items-center justify-center animate-scale-in animate-on-load delay-600">
         <div className="group flex w-full flex-col items-center rounded-[2.5rem] border border-white/80 bg-white/70 px-8 py-14 shadow-2xl shadow-primary/10 backdrop-blur-xl transition duration-500 hover:-translate-y-2 hover:border-primary/30 hover:shadow-primary/20 dark:border-white/10 dark:bg-slate-900/60 dark:hover:border-primary/40">
-          <img className="w-64 drop-shadow-[0_20px_30px_rgba(80,68,229,0.28)] transition duration-700 group-hover:rotate-3 group-hover:scale-105 dark:brightness-110" src={assets.hero_photo3} alt="Credibility" />
+          <img className="w-64 rounded-2xl object-cover drop-shadow-[0_20px_30px_rgba(80,68,229,0.28)] transition duration-700 group-hover:rotate-3 group-hover:scale-105 dark:brightness-110" src={assets.hero_photo3} alt="Credibility" />
           <p className="mt-8 text-center text-base font-semibold tracking-wide text-slate-800 dark:text-slate-200">{t('hero.card3')}</p>
         </div>
       </div>

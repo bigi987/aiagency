@@ -12,7 +12,7 @@ const resources = {
         team: 'Team',
         contact: 'Contact',
         reviews: 'Reviews',
-        login: 'Login',
+        login: 'Login', 
         register: 'Register',
         contactUs: 'Contact Us',
       },
